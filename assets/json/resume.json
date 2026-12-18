@@ -151,6 +151,11 @@
       "summary": "Appointment announced in October 2026."
     },
     {
+      "organization": "Unmanned Systems, World Scientific",
+      "position": "Deputy Editor-in-Chief",
+      "startDate": "2026-12"
+    },
+    {
       "organization": "Pattern Recognition, Elsevier",
       "position": "Associate Editor",
       "startDate": "2026"
@@ -163,7 +168,8 @@
     {
       "organization": "Unmanned Systems, World Scientific",
       "position": "Associate Editor",
-      "startDate": "2022"
+      "startDate": "2022",
+      "endDate": "2026-12"
     },
     {
       "organization": "IEEE International Conference on Control and Automation",
