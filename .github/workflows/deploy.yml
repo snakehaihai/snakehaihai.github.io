@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "bin/prepare_pages_media.py"
       - "_data/**"
       - "_sass/**"
       - "_plugins/**"
@@ -37,6 +38,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "bin/prepare_pages_media.py"
       - "_data/**"
       - "_sass/**"
       - "_plugins/**"
@@ -117,6 +119,17 @@ jobs:
             _site/assets/img/publication_preview
             _site/assets/img/ysh*
             _site/assets/img/wechat*
+      - name: Serve large videos from the media branch
+        if: github.event_name != 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 --filter=blob:none origin refs/heads/media
+          revision=$(git rev-parse FETCH_HEAD)
+          tree=$(git rev-parse HEAD:assets/video)
+          if [ "$tree" != "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            revision=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$revision" -m "Sync original videos for $GITHUB_SHA")
+            git push origin "$revision:refs/heads/media"
+          fi
+          python bin/prepare_pages_media.py "$revision"
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

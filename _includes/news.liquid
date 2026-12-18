@@ -17,7 +17,9 @@
         {% for item in news limit: news_limit %}
           <tr>
             <th scope="row" style="width: 20%">
-              {% if item.date_precision == 'month' -%}
+              {% if item.date_format -%}
+                {{- item.date | date: item.date_format -}}
+              {%- elsif item.date_precision == 'month' -%}
                 {{- item.date | date: '%b %Y' -}}
               {%- elsif item.date_precision == 'year' -%}
                 {{- item.date | date: '%Y' -}}
